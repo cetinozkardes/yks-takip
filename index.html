@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YKS Çalışma Takip - Erdem</title>
+    <meta name="description"
+        content="Erdem için YKS çalışma takip sistemi - TYT ve AYT konu dağılımı ve günlük soru takibi">
+
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#14b8a6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="YKS Takip">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-effects">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="welcome-section">
+                <div class="welcome-stars">✨</div>
+                <h1 class="welcome-text">
+                    <span class="welcome-line">Hoş geldin</span>
+                    <span class="name-highlight">Erdem</span>
+                    <span class="welcome-hand">👋</span>
+                </h1>
+                <div class="welcome-stars">✨</div>
+            </div>
+            <p class="subtitle">YKS yolculuğunda her adımını takip ediyoruz. Başarıya giden yol buradan geçiyor! 🎯</p>
+            <div class="countdown-badge" id="countdown-badge">
+                <span class="countdown-icon">⏳</span>
+                <span id="countdown-text">YKS'ye kalan süre hesaplanıyor...</span>
+            </div>
+
+            <!-- Motivational Quote -->
+            <div class="motivation-card" id="motivation-card">
+                <span class="motivation-icon">💡</span>
+                <p class="motivation-text" id="motivation-text">Yükleniyor...</p>
+            </div>
+
+            <!-- Daily Goal Progress -->
+            <div class="daily-goal-mini" id="daily-goal-mini">
+                <span class="goal-mini-icon">🎯</span>
+                <span class="goal-mini-text">Günlük Hedef: <span id="goal-progress-mini">0/0</span></span>
+                <div class="goal-mini-bar">
+                    <div class="goal-mini-fill" id="goal-mini-fill"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Cards -->
+        <section class="stats-section">
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <div class="stat-info">
+                    <span class="stat-value" id="total-questions">0</span>
+                    <span class="stat-label">Toplam Çözülen</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <div class="stat-info">
+                    <span class="stat-value" id="today-questions">0</span>
+                    <span class="stat-label">Bugün Çözülen</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔥</div>
+                <div class="stat-info">
+                    <span class="stat-value" id="streak-days">0</span>
+                    <span class="stat-label">Gün Serisi</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-info">
+                    <span class="stat-value" id="daily-average">0</span>
+                    <span class="stat-label">Günlük Ortalama</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab Navigation -->
+        <nav class="tab-navigation">
+            <button class="tab-btn active" data-tab="tyt">
+                <span class="tab-icon">📖</span>
+                TYT
+            </button>
+            <button class="tab-btn" data-tab="ayt">
+                <span class="tab-icon">🎓</span>
+                AYT
+            </button>
+            <button class="tab-btn" data-tab="goals">
+                <span class="tab-icon">🎯</span>
+                Hedefler
+            </button>
+            <button class="tab-btn" data-tab="notes">
+                <span class="tab-icon">📝</span>
+                Notlar
+            </button>
+            <button class="tab-btn" data-tab="analytics">
+                <span class="tab-icon">📊</span>
+                Analiz
+            </button>
+            <button class="tab-btn" data-tab="pomodoro">
+                <span class="tab-icon">🍅</span>
+                Pomodoro
+            </button>
+        </nav>
+
+        <!-- Tab Content -->
+        <main class="tab-content">
+            <!-- TYT Tab -->
+            <section class="tab-panel active" id="tyt-panel">
+                <div class="panel-header">
+                    <h2><span class="panel-icon">📖</span> TYT Konu Dağılımı</h2>
+                    <p class="panel-desc">Temel Yeterlilik Testi - 9. ve 10. sınıf konuları</p>
+                </div>
+                <div class="subjects-grid" id="tyt-subjects">
+                    <!-- TYT subjects will be rendered here -->
+                </div>
+            </section>
+
+            <!-- AYT Tab -->
+            <section class="tab-panel" id="ayt-panel">
+                <div class="panel-header">
+                    <h2><span class="panel-icon">🎓</span> AYT Konu Dağılımı</h2>
+                    <p class="panel-desc">Alan Yeterlilik Testi - 11. ve 12. sınıf konuları</p>
+                </div>
+                <div class="subjects-grid" id="ayt-subjects">
+                    <!-- AYT subjects will be rendered here -->
+                </div>
+            </section>
+
+            <!-- Goals Tab -->
+            <section class="tab-panel" id="goals-panel">
+                <div class="panel-header">
+                    <h2><span class="panel-icon">🎯</span> Hedefler</h2>
+                    <p class="panel-desc">Günlük ve haftalık hedeflerini belirle</p>
+                </div>
+
+                <div class="goals-container">
+                    <!-- Daily Goal -->
+                    <div class="goal-card">
+                        <div class="goal-header">
+                            <span class="goal-icon">📅</span>
+                            <h3>Günlük Hedef</h3>
+                        </div>
+                        <div class="goal-setting">
+                            <label>Günlük soru hedefi:</label>
+                            <input type="number" id="daily-goal-input" value="100" min="1" max="1000">
+                            <button class="btn-save-goal" id="save-daily-goal">Kaydet</button>
+                        </div>
+                        <div class="goal-progress">
+                            <div class="goal-progress-header">
+                                <span>Bugünkü ilerleme</span>
+                                <span id="daily-goal-text">0 / 100</span>
+                            </div>
+                            <div class="goal-progress-bar">
+                                <div class="goal-progress-fill" id="daily-goal-fill"></div>
+                            </div>
+                            <div class="goal-status" id="daily-goal-status">Henüz başlamadın</div>
+                        </div>
+                    </div>
+
+                    <!-- Weekly Goal -->
+                    <div class="goal-card">
+                        <div class="goal-header">
+                            <span class="goal-icon">📆</span>
+                            <h3>Haftalık Hedef</h3>
+                        </div>
+                        <div class="goal-setting">
+                            <label>Haftalık soru hedefi:</label>
+                            <input type="number" id="weekly-goal-input" value="500" min="1" max="5000">
+                            <button class="btn-save-goal" id="save-weekly-goal">Kaydet</button>
+                        </div>
+                        <div class="goal-progress">
+                            <div class="goal-progress-header">
+                                <span>Bu haftaki ilerleme</span>
+                                <span id="weekly-goal-text">0 / 500</span>
+                            </div>
+                            <div class="goal-progress-bar">
+                                <div class="goal-progress-fill" id="weekly-goal-fill"></div>
+                            </div>
+                            <div class="goal-status" id="weekly-goal-status">Henüz başlamadın</div>
+                        </div>
+                    </div>
+
+                    <!-- Reminder Settings -->
+                    <div class="reminder-card">
+                        <div class="reminder-header">
+                            <span class="reminder-icon">🔔</span>
+                            <h3>Hatırlatıcı</h3>
+                        </div>
+                        <div class="reminder-setting">
+                            <label>
+                                <input type="checkbox" id="reminder-enabled">
+                                Günlük hatırlatıcı aktif
+                            </label>
+                        </div>
+                        <div class="reminder-time">
+                            <label>Hatırlatma saati:</label>
+                            <input type="time" id="reminder-time" value="18:00">
+                        </div>
+                        <button class="btn-save-reminder" id="save-reminder">Hatırlatıcıyı Kaydet</button>
+                        <p class="reminder-note">⚠️ Hatırlatıcıların çalışması için tarayıcı bildirimlerine izin
+                            vermeniz gerekir.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Notes Tab -->
+            <section class="tab-panel" id="notes-panel">
+                <div class="panel-header">
+                    <h2><span class="panel-icon">📝</span> Not Defteri</h2>
+                    <p class="panel-desc">Önemli notlar ve formüller</p>
+                </div>
+
+                <div class="notes-container">
+                    <!-- Add Note -->
+                    <div class="add-note-section">
+                        <input type="text" id="note-title" placeholder="Not başlığı..." class="note-title-input">
+                        <select id="note-category" class="note-category-select">
+                            <option value="genel">📌 Genel</option>
+                            <option value="formul">📐 Formül</option>
+                            <option value="matematik">🔢 Matematik</option>
+                            <option value="fizik">⚡ Fizik</option>
+                            <option value="kimya">🧪 Kimya</option>
+                            <option value="biyoloji">🧬 Biyoloji</option>
+                            <option value="turkce">📝 Türkçe</option>
+                            <option value="tarih">📜 Tarih</option>
+                        </select>
+                        <textarea id="note-content" placeholder="Notunuzu yazın..."
+                            class="note-content-input"></textarea>
+                        <button class="btn-add-note" id="add-note-btn">
+                            <span>➕</span> Not Ekle
+                        </button>
+                    </div>
+
+                    <!-- Notes List -->
+                    <div class="notes-list" id="notes-list">
+                        <!-- Notes will be rendered here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics Tab -->
+            <section class="tab-panel" id="analytics-panel">
+                <div class="panel-header">
+                    <h2><span class="panel-icon">�</span> Performans Analizi</h2>
+                    <p class="panel-desc">Detaylı istatistikler ve grafikler</p>
+                </div>
+
+                <!-- Estimated Ranking -->
+                <div class="ranking-card">
+                    <div class="ranking-header">
+                        <span class="ranking-icon">🏆</span>
+                        <h3>Tahmini YKS Sıralaması</h3>
+                    </div>
+                    <div class="ranking-content">
+                        <div class="ranking-value" id="estimated-rank">---</div>
+                        <p class="ranking-desc">Çözülen soru sayısına göre tahmini sıralama</p>
+                        <div class="ranking-info">
+                            <span id="rank-category">Soru çözmeye başlayın!</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance Chart -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3><span class="chart-icon">📈</span> Haftalık Performans</h3>
+                        <div class="chart-toggle">
+                            <button class="chart-btn active" data-period="week">Hafta</button>
+                            <button class="chart-btn" data-period="month">Ay</button>
+                        </div>
+                    </div>
+                    <div class="chart-container" id="performance-chart">
+                        <!-- Chart will be rendered here -->
+                    </div>
+                </div>
+
+                <!-- Subject Analysis -->
+                <div class="analysis-grid">
+                    <div class="analysis-card strong">
+                        <div class="analysis-header">
+                            <span class="analysis-icon">💪</span>
+                            <h3>En Güçlü Dersler</h3>
+                        </div>
+                        <div class="analysis-list" id="strong-subjects">
+                            <!-- Strong subjects will be listed here -->
+                        </div>
+                    </div>
+                    <div class="analysis-card weak">
+                        <div class="analysis-header">
+                            <span class="analysis-icon">📚</span>
+                            <h3>Geliştirilmeli</h3>
+                        </div>
+                        <div class="analysis-list" id="weak-subjects">
+                            <!-- Weak subjects will be listed here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Study Time Stats -->
+                <div class="study-time-card">
+                    <div class="study-time-header">
+                        <span class="study-time-icon">⏱️</span>
+                        <h3>Çalışma Süresi İstatistikleri</h3>
+                    </div>
+                    <div class="study-time-stats">
+                        <div class="time-stat">
+                            <span class="time-value" id="today-study-time">0s 0dk</span>
+                            <span class="time-label">Bugün</span>
+                        </div>
+                        <div class="time-stat">
+                            <span class="time-value" id="week-study-time">0s 0dk</span>
+                            <span class="time-label">Bu Hafta</span>
+                        </div>
+                        <div class="time-stat">
+                            <span class="time-value" id="total-study-time">0s 0dk</span>
+                            <span class="time-label">Toplam</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pomodoro Tab -->
+            <section class="tab-panel" id="pomodoro-panel">
+                <div class="panel-header">
+                    <h2><span class="panel-icon">🍅</span> Pomodoro Zamanlayıcı</h2>
+                    <p class="panel-desc">25 dk çalış, 5 dk mola ver</p>
+                </div>
+
+                <div class="pomodoro-container">
+                    <div class="pomodoro-timer">
+                        <div class="timer-ring">
+                            <svg class="timer-svg" viewBox="0 0 200 200">
+                                <circle class="timer-bg" cx="100" cy="100" r="90" />
+                                <circle class="timer-progress" id="timer-progress" cx="100" cy="100" r="90" />
+                            </svg>
+                            <div class="timer-display">
+                                <span class="timer-time" id="timer-time">25:00</span>
+                                <span class="timer-label" id="timer-label">Çalışma</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pomodoro-controls">
+                        <button class="pomo-btn" id="pomo-start">
+                            <span>▶️</span> Başlat
+                        </button>
+                        <button class="pomo-btn" id="pomo-pause" style="display: none;">
+                            <span>⏸️</span> Durdur
+                        </button>
+                        <button class="pomo-btn secondary" id="pomo-reset">
+                            <span>🔄</span> Sıfırla
+                        </button>
+                    </div>
+
+                    <div class="pomodoro-stats">
+                        <div class="pomo-stat">
+                            <span class="pomo-stat-value" id="pomo-sessions">0</span>
+                            <span class="pomo-stat-label">Tamamlanan Pomodoro</span>
+                        </div>
+                        <div class="pomo-stat">
+                            <span class="pomo-stat-value" id="pomo-total-time">0 dk</span>
+                            <span class="pomo-stat-label">Toplam Çalışma</span>
+                        </div>
+                    </div>
+
+                    <div class="pomodoro-settings">
+                        <h4>⚙️ Ayarlar</h4>
+                        <div class="pomo-setting">
+                            <label>Çalışma Süresi (dk)</label>
+                            <input type="number" id="work-duration" value="25" min="1" max="60">
+                        </div>
+                        <div class="pomo-setting">
+                            <label>Mola Süresi (dk)</label>
+                            <input type="number" id="break-duration" value="5" min="1" max="30">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Quick Add Section -->
+        <section class="quick-add-section">
+            <h3><span class="section-icon">✏️</span> Hızlı Soru Ekle</h3>
+            <div class="quick-add-form">
+                <select id="exam-type" class="form-select">
+                    <option value="tyt">TYT</option>
+                    <option value="ayt">AYT</option>
+                </select>
+                <select id="subject-select" class="form-select">
+                    <option value="">Ders Seçin</option>
+                </select>
+                <input type="number" id="question-count" class="form-input" placeholder="Soru Sayısı" min="1">
+                <button id="add-question-btn" class="btn-primary">
+                    <span>➕</span> Ekle
+                </button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>💪 Başarı, her gün atılan küçük adımların toplamıdır.</p>
+            <p class="footer-note">Erdem için özel olarak hazırlandı ❤️</p>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">✅</span>
+        <span class="toast-message" id="toast-message">İşlem başarılı!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
